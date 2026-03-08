@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>8 Mart Sürprizi</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    max-width:500px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4d6d;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div id="screen1">
+<h2>Sana küçük bir soru sorabilir miyim? 🙂</h2>
+<button onclick="next('screen2')">Hazırım</button>
+</div>
+
+<div id="screen2" class="hidden">
+<h2>Bugün 8 Mart…<br>Sence bugün ne günü? 🤔</h2>
+
+<button onclick="wrong()">🎂 Doğum günü</button>
+<button onclick="wrong()">🎉 Özel bir gün</button>
+<button onclick="next('screen3')">🌸 Dünya Kadınlar Günü</button>
+
+<p id="wrongText"></p>
+</div>
+
+<div id="screen3" class="hidden">
+<h2>Tahmin edeceğini biliyordum 🙂</h2>
+<p>Bugün Dünya Kadınlar Günü.</p>
+
+<button onclick="next('screen4')">Devam et</button>
+</div>
+
+<div id="screen4" class="hidden">
+<h2>Küçük bir mesajım var</h2>
+
+<p>
+Hayatıma girdiğin için çok mutluyum.<br>
+Gülüşün günümü güzelleştiriyor.<br><br>
+<strong>Kadınlar günün kutlu olsun ❤️</strong>
+</p>
+
+<button onclick="next('screen5')">Bir soru daha</button>
+</div>
+
+<div id="screen5" class="hidden">
+<h2>Bu küçük sürprizi beğendin mi? 😊</h2>
+
+<button onclick="love()">❤️ Çok beğendim</button>
+<button onclick="love()">🙂 Güzel olmuş</button>
+<button onclick="love()">🙄 Eh işte</button>
+</div>
+
+<div id="screen6" class="hidden">
+<h2>Amacım seni gülümsetmekti ❤️</h2>
+<p>Bu site sadece senin için yapıldı.</p>
+</div>
+
+</div>
+
+<script>
+
+function next(id){
+document.querySelectorAll(".container > div").forEach(div=>{
+div.classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+}
+
+function wrong(){
+document.getElementById("wrongText").innerText="Hmm tekrar dene 😄";
+}
+
+function love(){
+next("screen6");
+startHearts();
+}
+
+function startHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},4000);
+},300);
+}
+
+</script>
+
+</body>
+</html>
